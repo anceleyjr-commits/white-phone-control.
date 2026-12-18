@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07000e">
+<title>WHITE PHONE CONTROL 5.0</title>
+
+<style>
+:root{--p:#a100ff;--green:#00ff9d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#07000e;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+#space{position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse at 50% 20%,#30004f,transparent 50%),#050008}
+.smoke{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.4;z-index:-3;animation:smoke 15s ease-in-out infinite alternate;pointer-events:none}
+.one{background:#9d00ff;top:0;left:-130px}
+.two{background:#5000ff;right:-150px;bottom:0;animation-delay:-5s}
+.three{background:#e000b9;top:50%;left:35%;animation-delay:-8s}
+@keyframes smoke{to{transform:translate(100px,-80px) scale(1.5)}}
+#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.13;z-index:-2;pointer-events:none}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;background:#d900ff;border-radius:50%;box-shadow:0 0 12px #c000ff;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(110vh);opacity:0}20%{opacity:1}to{transform:translateY(-10vh) translateX(50px);opacity:0}}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:26px;font-weight:900;color:#edc6ff;text-shadow:0 0 15px #a000ff,0 0 35px #a000ff}
+.subtitle{color:#c28bdd;font-size:10px;letter-spacing:4px;margin-top:8px}
+.status{display:inline-block;margin-top:13px;border:1px solid var(--green);border-radius:30px;padding:6px 12px;color:var(--green);font-size:10px}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow-x:auto;padding:9px;background:#090011ed;border-bottom:1px solid #5d1a79}
+.nav a{flex:none;text-decoration:none;font-size:11px;color:#e6c5ff;padding:8px 11px;border:1px solid #70209b;border-radius:20px}
+.container{max-width:760px;margin:auto;padding:12px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c0b2bdf,#090311ed);border:1px solid #8c21b9;border-radius:17px;padding:17px;margin:14px 0;box-shadow:0 0 20px #7900b833,inset 0 0 20px #a000ff0c}
+.card h2{color:#e4aaff;font-size:16px;text-shadow:0 0 12px #9d00ff;margin:0 0 12px}
+button{cursor:pointer;color:white;background:linear-gradient(110deg,#6500bb,#bd00ff);border:1px solid #d78bff;border-radius:10px;padding:12px;width:100%;margin-top:9px;font-weight:bold;box-shadow:0 0 15px #a100ff55}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#160d22}
+.info{font-size:13px;line-height:1.8;color:#d4c0e0;overflow-wrap:anywhere}
+.small{font-size:10px;color:#9f8bac;line-height:1.6}
+.green{color:var(--green)}
+.purple{color:#e2aaff}
+.hero{text-align:center;padding:20px 10px;perspective:700px}
+.core{width:155px;height:155px;margin:10px auto 25px;border-radius:50%;position:relative;border:2px solid #dc75ff;box-shadow:0 0 15px #b000ff,0 0 55px #8b00ff,inset 0 0 35px #a100ff;background:radial-gradient(circle,#f5d9ff 0%,#a100ff 12%,#230039 48%,#08000d 70%);animation:core 60s linear infinite}
+.core:before,.core:after{content:"";position:absolute;inset:-14px;border:2px solid #b600ff;border-radius:50%;transform:rotateX(70deg);box-shadow:0 0 15px #a100ff}
+.core:after{inset:-25px;border-color:#e000ff;transform:rotateY(70deg) rotateX(25deg)}
+@keyframes core{to{transform:rotateY(360deg) rotateX(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#100719;border:1px solid #61227e;padding:12px;border-radius:12px;text-align:center}
+.stat strong{display:block;color:#e3a4ff;font-size:19px}
+.stat span{font-size:10px;color:#a993b8}
+.terminal{background:#020805;border:1px solid #00ff9d;border-radius:10px;padding:13px;color:#00ff9d;font:12px/1.7 monospace;min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}
+input{width:100%;background:#09040f;color:white;border:1px solid #8c21b9;border-radius:9px;padding:12px;margin-top:8px;outline:none}
+.radar{width:170px;height:170px;border-radius:50%;border:1px solid #bb50ff;margin:12px auto;position:relative;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 20px,#a000ff66 21px 22px);box-shadow:0 0 25px #8400ff44}
+.radar:before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,#9b00ff77,transparent 90deg);animation:radar 5s linear infinite}
+.radar:after{content:"";position:absolute;width:7px;height:7px;background:#00ff9d;border-radius:50%;top:35%;left:65%;box-shadow:0 0 10px #00ff9d,35px 40px #e000ff}
+@keyframes radar{to{transform:rotate(360deg)}}
+.progress{background:#291333;height:9px;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#7500ff,#ed00ff);transition:width .4s}
+footer{text-align:center;color:#8c7899;font-size:10px;padding:30px 10px}
+@media(max-width:400px){.logo{font-size:22px}.card{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<div id="space"></div>
+<canvas id="matrix"></canvas>
+<div class="smoke one"></div>
+<div class="smoke two"></div>
+<div class="smoke three"></div>
+<div id="particles"></div>
+
+<header>
+<div class="logo">👑 WHITE PHONE CONTROL</div>
+<div class="subtitle">QUANTUM LINUX • ULTIMATE 5.0</div>
+<div class="status">● QUANTUM SYSTEM ONLINE</div>
+</header>
+
+<nav class="nav">
+<a href="#home">HOME</a>
+<a href="#device">DEVICE</a>
+<a href="#linux">LINUX</a>
+<a href="#security">SECURITY</a>
+<a href="#tools">TOOLS</a>
+</nav>
+
+<main class="container">
+
+<section class="hero" id="home">
+<div class="core"></div>
+<h2 style="color:#e8b6ff;text-shadow:0 0 15px #a000ff">QUANTUM CORE ACTIVATED</h2>
+<p class="small">FUTURE TECHNOLOGY • 3D INTERFACE • PURPLE MAXIMUM</p>
+<div class="grid">
+<div class="stat"><strong id="clock">00:00:00</strong><span>LOCAL TIME</span></div>
+<div class="stat"><strong id="date">--/--/----</strong><span>DATE</span></div>
+<div class="stat"><strong>109</strong><span>PARTICLES</span></div>
+<div class="stat"><strong>5.0</strong><span>VERSION</span></div>
+</div>
+</section>
+
+<section class="card" id="device">
+<h2>📱 ADVANCED DEVICE CENTER</h2>
+<div class="info" id="deviceInfo">Loading...</div>
+<button onclick="refreshDevice()">REFRESH DEVICE INFO</button>
+</section>
+
+<section class="card">
+<h2>🔋 QUANTUM BATTERY MONITOR</h2>
+<div class="info" id="batteryInfo">Loading battery...</div>
+<div class="progress"><div id="batteryBar"></div></div>
+<button onclick="refreshBattery()">REFRESH BATTERY</button>
+</section>
+
+<section class="card" id="linux">
+<h2>🐧 LINUX / TERMUX COMMAND CENTER</h2>
+<div class="hero">
+<div style="font-size:75px;filter:drop-shadow(0 0 15px #a000ff)">🐧</div>
+<div class="purple">WHITE LINUX ENVIRONMENT</div>
+<p class="small">TERMUX APP CONNECTION</p>
+</div>
+<div class="terminal" id="linuxLog">WHITE LINUX INTERFACE
+QUANTUM TERMINAL READY
+TERMUX CONNECTION: WAITING
+TYPE help FOR DEMO COMMANDS</div>
+<button id="termuxButton" onclick="openTermux()">🐧 OPEN REAL TERMUX</button>
+<button class="secondary" onclick="linuxDemo()">START LINUX DEMO</button>
+<p class="small">Tèminal sa a se demonstrasyon. Kòmand reyèl yo dwe antre nan Termux.</p>
+</section>
+
+<section class="card">
+<h2>💻 PRO TERMINAL</h2>
+<div class="terminal" id="terminal">WHITE CONTROL SYSTEM
+INITIALIZATION COMPLETE
+109 PARTICLES ONLINE
+AWAITING INPUT...</div>
+<input id="command" placeholder="Ekri help, date, whoami..." autocomplete="off">
+<button onclick="runCommand()">EXECUTE</button>
+<button class="secondary" onclick="clearTerminal()">CLEAR TERMINAL</button>
+</section>
+
+<section class="card" id="security">
+<h2>🛡️ SECURITY SCANNER</h2>
+<div class="radar"></div>
+<div class="info" id="scanResult">Scanner ready.</div>
+<button onclick="scanSystem()">START SAFE SCAN</button>
+<p class="small">Verifikasyon navigatè debaz sèlman; se pa yon antivirus.</p>
+</section>
+
+<section class="card">
+<h2>🔐 PRIVACY CENTER</h2>
+<div class="info" id="privacyResult">Checking...</div>
+<button onclick="privacyCheck()">CHECK PRIVACY</button>
+<button class="secondary" onclick="openLink('https://myaccount.google.com/security')">GOOGLE SECURITY</button>
+</section>
+
+<section class="card" id="tools">
+<h2>📍 PHONE FINDER</h2>
+<p class="info">Sèvi ak sèvis Google pou lokalize aparèy pa w, si li konekte ak kont ou epi lokalizasyon aktive.</p>
+<button onclick="openLink('https://android.com/find')">OPEN GOOGLE FIND HUB</button>
+</section>
+
+<section class="card">
+<h2>🚨 EMERGENCY CENTER</h2>
+<button onclick="openLink('https://android.com/find')">RESET / ERASE OPTIONS</button>
+<button onclick="openLink('https://accounts.google.com/')">GOOGLE ACCOUNT</button>
+<p class="small">Efasman telefòn dwe fèt pa pwopriyetè a apre verifikasyon kont Google. Paj sa a pa efase telefòn nan dirèkteman.</p>
+</section>
+
+<section class="card">
+<h2>🌐 NETWORK MONITOR</h2>
+<div class="info" id="networkInfo">Checking network...</div>
+<button onclick="networkCheck()">REFRESH NETWORK</button>
+</section>
+
+<section class="card">
+<h2>⚙️ SYSTEM CONTROL</h2>
+<div class="info" id="systemInfo">SYSTEM READY</div>
+<button onclick="systemCheck()">REFRESH SYSTEM</button>
+<button class="secondary" onclick="toggleEffects()">TOGGLE VISUAL EFFECTS</button>
+</section>
+
+<section class="card">
+<h2>🕹️ QUANTUM INTERACTION</h2>
+<button onclick="flashEffect()">PURPLE ENERGY FLASH</button>
+<button onclick="pulseCore()">CORE PULSE</button>
+<button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">RETURN TO TOP ↑</button>
+</section>
+</main>
+
+<footer>WHITE PHONE CONTROL 👑<br>ULTIMATE 5.0 • QUANTUM LINUX EDITION</footer>
+
+<script>
+// CLOCK
+function updateClock(){
+const n=new Date();
+document.getElementById("clock").textContent=n.toLocaleTimeString();
+document.getElementById("date").textContent=n.toLocaleDateString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// 109 PARTICLES
+const particleBox=document.getElementById("particles");
+for(let i=0;i<109;i++){
+const p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"%";
+p.style.animationDelay=Math.random()*10+"s";
+p.style.animationDuration=(5+Math.random()*9)+"s";
+particleBox.appendChild(p);
+}
+
+// MATRIX
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+let drops=[];
+let matrixFrame;
+function resizeMatrix(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+drops=Array(Math.floor(canvas.width/18)).fill(1);
+}
+resizeMatrix();
+window.addEventListener("resize",resizeMatrix);
+function drawMatrix(){
+if(!effectsOn)return;
+ctx.fillStyle="rgba(5,0,12,.09)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#b000ff";
+ctx.font="14px monospace";
+for(let i=0;i<drops.length;i++){
+ctx.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*18,drops[i]*18);
+if(drops[i]*18>canvas.height&&Math.random()>.975)drops[i]=0;
+drops[i]++;
+}
+matrixFrame=requestAnimationFrame(drawMatrix);
+}
+
+// DEVICE
+function refreshDevice(){
+document.getElementById("deviceInfo").innerHTML=
+"Platform: "+(navigator.platform||"Not available")+
+"<br>Language: "+navigator.language+
+"<br>Screen: "+screen.width+" × "+screen.height+
+"<br>Browser: "+navigator.userAgent+
+"<br>Internet: "+(navigator.onLine?"<span class='green'>ONLINE</span>":"OFFLINE");
+}
+refreshDevice();
+
+// BATTERY
+async function refreshBattery(){
+const el=document.getElementById("batteryInfo");
+const bar=document.getElementById("batteryBar");
+if(!navigator.getBattery){
+el.textContent="Battery API not supported by this browser.";
+bar.style.width="0%";
+return;
+}
+try{
+const b=await navigator.getBattery();
+const v=Math.round(b.level*100);
+el.innerHTML="Battery: "+v+"%<br>Charging: "+(b.charging?"YES":"NO");
+bar.style.width=v+"%";
+}catch(e){
+el.textContent="Battery information unavailable.";
+}
+}
+refreshBattery();
+
+// TERMUX LAUNCHER
+function openTermux(){
+const log=document.getElementById("linuxLog");
+log.textContent+="\nTRYING TO OPEN INSTALLED TERMUX...";
+const intentURL=
+"intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.termux;end";
+
+try{
+window.location.href=intentURL;
+}catch(error){
+log.textContent+="\nAutomatic launch was blocked.";
+}
+}
+
+// LINUX DEMO
+function linuxDemo(){
+document.getElementById("linuxLog").textContent=
+"WHITE LINUX BOOT SEQUENCE\n"+
+"[OK] INITIALIZING INTERFACE\n"+
+"[OK] QUANTUM DISPLAY READY\n"+
+"[OK] PURPLE MATRIX ACTIVE\n"+
+"[OK] 109 PARTICLES ACTIVE\n"+
+"OPEN TERMUX APP FOR REAL COMMANDS";
+}
+
+// TERMINAL DEMO
+function runCommand(){
+const input=document.getElementById("command");
+const cmd=input.value.trim().toLowerCase();
+if(!cmd)return;
+const t=document.getElementById("terminal");
+t.textContent+="\n$ "+cmd;
+const demo={
+help:"Available demo commands: help, date, whoami, pwd, ls, uname -a",
+whoami:"white-user (DEMO)",
+pwd:"/data/data/com.termux/files/home (DEMO)",
+ls:"Documents  Downloads  projects (DEMO)",
+"uname -a":"Android Linux environment (DEMO)",
+date:new Date().toString()
+};
+if(cmd==="clear"){
+clearTerminal();
+}else{
+t.textContent+="\n"+(demo[cmd]||"Command not available in this safe demo.");
+}
+input.value="";
+t.scrollTop=t.scrollHeight;
+}
+document.getElementById("command").addEventListener("keydown",e=>{
+if(e.key==="Enter")runCommand();
+});
+function clearTerminal(){
+document.getElementById("terminal").textContent="WHITE TERMINAL CLEARED\nREADY...";
+}
+
+// SECURITY SCANNER
+function scanSystem(){
+document.getElementById("scanResult").innerHTML=
+"<span class='green'>BASIC SCAN COMPLETE</span>"+
+"<br>HTTPS: "+(location.protocol==="https:"?"Secure":"Not HTTPS")+
+"<br>JavaScript: Active"+
+"<br>Network: "+(navigator.onLine?"Online":"Offline")+
+"<br>Cookies: "+(navigator.cookieEnabled?"Enabled":"Disabled")+
+"<br>This is not a full antivirus scan.";
+}
+
+// PRIVACY
+function privacyCheck(){
+document.getElementById("privacyResult").innerHTML=
+"Cookies: "+(navigator.cookieEnabled?"Enabled":"Disabled")+
+"<br>HTTPS: "+(location.protocol==="https:"?"Yes":"No")+
+"<br>Verify other privacy settings in your browser.";
+}
+privacyCheck();
+
+// NETWORK
+function networkCheck(){
+const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+document.getElementById("networkInfo").innerHTML=
+"Connection: "+(navigator.onLine?"ONLINE":"OFFLINE")+
+"<br>Connection type: "+(c?.effectiveType||"Not available")+
+"<br>Data saver: "+(c?.saveData?"ON":"Unknown");
+}
+networkCheck();
+window.addEventListener("online",networkCheck);
+window.addEventListener("offline",networkCheck);
+
+// SYSTEM
+function systemCheck(){
+document.getElementById("systemInfo").innerHTML=
+"System status: ACTIVE"+
+"<br>Screen: "+innerWidth+" × "+innerHeight+
+"<br>Time: "+new Date().toLocaleTimeString();
+}
+systemCheck();
+
+// VISUAL EFFECTS
+let effectsOn=true;
+function toggleEffects(){
+effectsOn=!effectsOn;
+document.querySelectorAll(".smoke,.particle").forEach(el=>{
+el.style.display=effectsOn?"":"none";
+});
+if(effectsOn){
+drawMatrix();
+}else{
+cancelAnimationFrame(matrixFrame);
+ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+}
+
+// INTERACTION
+function flashEffect(){
+document.body.animate(
+[{filter:"brightness(1)"},{filter:"brightness(2.5)"},{filter:"brightness(1)"}],
+{duration:650}
+);
+}
+function pulseCore(){
+document.querySelector(".core").animate(
+[{transform:"scale(1)"},{transform:"scale(1.2)"},{transform:"scale(1)"}],
+{duration:1200}
+);
+}
+
+// LINKS
+function openLink(url){
+window.open(url,"_blank","noopener");
+}
+
+// START MATRIX AFTER EFFECT STATE IS READY
+drawMatrix();
+</script>
+</body>
+</html>
